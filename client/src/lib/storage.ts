@@ -51,12 +51,33 @@ export const addToCart = (productId: string, quantity: number = 1) => {
     if (existingItem) {
       existingItem.quantity += quantity;
     } else {
+      // Default product for backward compatibility
       data.cart.push({
-        id: 'neckchain',
-        name: 'Swiss Premium Neckchain',
+        id: productId,
+        name: 'Swiss Premium Necklace',
         price: 2999,
         quantity,
-        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800'
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
+        category: 'necklaces'
+      });
+    }
+    return data;
+  });
+};
+
+export const addProductToCart = (product: any, quantity: number = 1) => {
+  return updateStorageData(data => {
+    const existingItem = data.cart.find(item => item.id === product.id);
+    if (existingItem) {
+      existingItem.quantity += quantity;
+    } else {
+      data.cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity,
+        image: product.image,
+        category: product.category
       });
     }
     return data;

@@ -15,7 +15,7 @@ export default function Header() {
 
   const navigation = [
     { name: 'Home', href: '/' },
-    { name: 'Product', href: '/product' },
+    { name: 'Products', href: '/products' },
     { name: 'Affiliate Program', href: '/affiliate' },
     { name: 'Refer & Earn', href: '/refer-earn' },
     { name: 'Dashboard', href: '/dashboard' },

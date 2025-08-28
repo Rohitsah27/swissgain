@@ -6,7 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import Home from "@/pages/home";
+import Products from "@/pages/products";
 import Product from "@/pages/product";
+import ProductDetail from "@/pages/product-detail";
 import Affiliate from "@/pages/affiliate";
 import ReferEarn from "@/pages/refer-earn";
 import Cart from "@/pages/cart";
@@ -17,6 +19,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/products" component={Products} />
+      <Route path="/product/:id" component={ProductDetail} />
       <Route path="/product" component={Product} />
       <Route path="/affiliate" component={Affiliate} />
       <Route path="/refer-earn" component={ReferEarn} />

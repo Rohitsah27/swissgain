@@ -1,6 +1,6 @@
 # Overview
 
-SwissGain is a full-stack e-commerce application built for selling premium Swiss jewelry, specifically neckchains. The application features a React-based frontend with a Node.js/Express backend, implementing both direct sales and an affiliate program system. Users can browse products, add items to cart, purchase jewelry, join the affiliate program, and earn commissions through referrals and sales.
+SwissGain is a comprehensive e-commerce platform for premium Swiss jewelry featuring multiple product categories including necklaces, earrings, rings, bracelets, jewelry sets, and chains. The application provides a modern, luxury shopping experience with an advanced product catalog, affiliate program, and referral system. Built with React and TypeScript, it uses localStorage for data persistence and includes sophisticated UI components inspired by professional jewelry e-commerce websites.
 
 # User Preferences
 

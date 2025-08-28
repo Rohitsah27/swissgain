@@ -1,6 +1,8 @@
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Star, Shield, Truck, ShoppingBag, Handshake } from 'lucide-react';
+import ProductCard from '@/components/product-card';
+import { products, getFeaturedProducts } from '@/data/products';
+import { Star, Shield, Truck, ShoppingBag, Handshake, ChevronRight, Crown, Award, Users } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -21,10 +23,10 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/product">
-                  <Button className="gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg" data-testid="button-buy-now-hero">
+                <Link href="/products">
+                  <Button className="gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg" data-testid="button-shop-now-hero">
                     <ShoppingBag className="mr-2 h-5 w-5" />
-                    Buy Now - ₹2,999
+                    Shop Now
                   </Button>
                 </Link>
                 <Link href="/affiliate">
@@ -102,67 +104,119 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Product Showcase */}
+      {/* Product Categories */}
       <section className="py-20 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-4xl font-bold text-foreground mb-4">Swiss Premium Neckchain</h2>
-                <div className="flex items-center space-x-4 mb-4">
-                  <span className="text-3xl font-bold text-primary">₹2,999</span>
-                  <span className="text-lg text-muted-foreground line-through">₹3,999</span>
-                  <span className="bg-destructive text-destructive-foreground px-2 py-1 rounded text-sm font-semibold">25% OFF</span>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-foreground mb-4">Shop by Category</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Discover our exquisite collection of Swiss-crafted jewelry across all categories
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-16">
+            {[
+              { name: 'Necklaces', href: '/products?category=necklaces', image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' },
+              { name: 'Earrings', href: '/products?category=earrings', image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' },
+              { name: 'Rings', href: '/products?category=rings', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' },
+              { name: 'Bracelets', href: '/products?category=bracelets', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' },
+              { name: 'Sets', href: '/products?category=sets', image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' },
+              { name: 'Chains', href: '/products?category=chains', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300' }
+            ].map((category) => (
+              <Link key={category.name} href={category.href}>
+                <div className="group cursor-pointer text-center">
+                  <div className="relative overflow-hidden rounded-full w-24 h-24 mx-auto mb-4 shadow-lg group-hover:shadow-xl transition-shadow">
+                    <img 
+                      src={category.image} 
+                      alt={category.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  </div>
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{category.name}</h3>
                 </div>
-              </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <div className="space-y-4">
-                <h4 className="text-xl font-semibold text-foreground">Product Features</h4>
-                <ul className="space-y-3">
-                  <li className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span>Premium Swiss-made craftsmanship</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span>24K Gold plated finish</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span>Hypoallergenic materials</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span>Adjustable length (18-22 inches)</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span>Lifetime warranty included</span>
-                  </li>
-                </ul>
-              </div>
+      {/* Featured Products */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-4xl font-bold text-foreground mb-4">Featured Products</h2>
+              <p className="text-xl text-muted-foreground">
+                Handpicked selections from our premium collection
+              </p>
+            </div>
+            <Link href="/products">
+              <Button variant="outline" className="hidden md:flex items-center" data-testid="button-view-all-products">
+                View All Products
+                <ChevronRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/product">
-                  <Button className="flex-1 gradient-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold" data-testid="button-view-product">
-                    View Product Details
-                  </Button>
-                </Link>
-                <Link href="/affiliate">
-                  <Button variant="outline" className="flex-1 px-8 py-3 rounded-lg font-semibold" data-testid="button-learn-affiliate">
-                    Learn About Affiliate Program
-                  </Button>
-                </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+            {getFeaturedProducts().map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          <div className="text-center md:hidden">
+            <Link href="/products">
+              <Button variant="outline" data-testid="button-view-all-mobile">
+                View All Products
+                <ChevronRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Statistics Section */}
+      <section className="py-20 bg-gradient-to-br from-primary to-blue-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Trusted by Thousands Worldwide</h2>
+            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+              Join our growing community of satisfied customers and successful affiliates
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-4xl md:text-5xl font-bold mb-2" data-testid="text-stat-customers">50,000+</div>
+              <div className="flex items-center justify-center mb-2">
+                <Users className="h-6 w-6 text-accent mr-2" />
+                <span className="text-blue-100">Happy Customers</span>
               </div>
             </div>
-
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Swiss Premium Neckchain showcase" 
-                className="rounded-xl shadow-lg w-full"
-                data-testid="img-product-showcase"
-              />
+            
+            <div className="text-center">
+              <div className="text-4xl md:text-5xl font-bold mb-2" data-testid="text-stat-products">100+</div>
+              <div className="flex items-center justify-center mb-2">
+                <Crown className="h-6 w-6 text-accent mr-2" />
+                <span className="text-blue-100">Premium Products</span>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <div className="text-4xl md:text-5xl font-bold mb-2" data-testid="text-stat-affiliates">5,000+</div>
+              <div className="flex items-center justify-center mb-2">
+                <Handshake className="h-6 w-6 text-accent mr-2" />
+                <span className="text-blue-100">Active Affiliates</span>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <div className="text-4xl md:text-5xl font-bold mb-2" data-testid="text-stat-rating">4.9★</div>
+              <div className="flex items-center justify-center mb-2">
+                <Award className="h-6 w-6 text-accent mr-2" />
+                <span className="text-blue-100">Average Rating</span>
+              </div>
             </div>
           </div>
         </div>
@@ -176,7 +230,7 @@ export default function Home() {
             Join thousands of satisfied customers and affiliate partners worldwide
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/product">
+            <Link href="/products">
               <Button className="gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold" data-testid="button-shop-now-cta">
                 <ShoppingBag className="mr-2 h-5 w-5" />
                 Shop Now

@@ -1,10 +1,29 @@
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  discount?: number;
+  image: string;
+  images: string[];
+  category: ProductCategory;
+  description: string;
+  features: string[];
+  inStock: boolean;
+  rating: number;
+  reviews: number;
+}
+
 export interface CartItem {
   id: string;
   name: string;
   price: number;
   quantity: number;
   image: string;
+  category: ProductCategory;
 }
+
+export type ProductCategory = 'necklaces' | 'earrings' | 'rings' | 'bracelets' | 'sets' | 'chains';
 
 export interface Membership {
   isAffiliate: boolean;
