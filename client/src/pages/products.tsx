@@ -192,7 +192,8 @@ export default function Products() {
 
         {/* Featured Categories Banner */}
         {selectedCategory === 'all' && searchQuery === '' && (
-          <div className="mt-16 bg-gradient-to-r from-primary to-blue-700 rounded-2xl p-8 text-white text-center">
+          <div className="mt-16 bg-gradient-to-r from-primary to-[#d97706] rounded-2xl p-8 text-white text-center">
+
             <h2 className="text-3xl font-bold mb-4">Explore Our Categories</h2>
             <p className="text-blue-100 mb-8 max-w-2xl mx-auto">
               From elegant necklaces to stunning rings, discover the perfect piece for every occasion
@@ -202,7 +203,7 @@ export default function Products() {
                 <Button
                   key={category.value}
                   variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-primary"
+                  className="border-white text-primary hover:bg-white hover:text-primary"
                   onClick={() => setSelectedCategory(category.value)}
                   data-testid={`button-explore-${category.value}`}
                 >

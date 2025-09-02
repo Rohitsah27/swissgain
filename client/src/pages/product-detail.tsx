@@ -305,15 +305,15 @@ export default function ProductDetail() {
         )}
 
         {/* Affiliate CTA */}
-        <div className="bg-gradient-to-r from-primary to-blue-700 rounded-2xl p-8 text-white text-center mt-16">
+        <div className="bg-gradient-to-r from-primary to-yellow-700 rounded-2xl p-8 text-white text-center mt-16">
           <h3 className="text-2xl font-bold mb-4">Interested in Earning?</h3>
-          <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+          <p className="text-white-200 mb-6 max-w-2xl mx-auto">
             Join our affiliate program and earn ₹100 commission for every piece sold!
           </p>
           <Link href="/affiliate">
             <Button 
               variant="outline" 
-              className="border-white text-white hover:bg-white hover:text-primary"
+              className="border-white text-primary hover:bg-white hover:text-primary"
               data-testid="button-learn-affiliate"
             >
               Learn More About Affiliate Program

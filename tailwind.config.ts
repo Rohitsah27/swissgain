@@ -63,7 +63,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
+         primary: ['var(--font-primary)'],
+        sans: ['var(--font-sans)'],
+        
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
       },

@@ -2,17 +2,29 @@ import { Gem, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import Logo from "@/images/logo.png";
 
 export default function Footer() {
   return (
-    <footer className="bg-foreground text-background py-16">
+    <footer className="bg-[#300708] text-background py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <div className="text-2xl font-bold flex items-center">
+            {/* Logo */}
+            <div className="flex items-center space-x-3">
+              <img
+                src={Logo}
+                alt="LuxeChains Logo"
+                width={80}
+                height={80}
+                className="object-contain"
+              />
+              <h1 className="text-2xl font-serif font-bold text-white">Swissgain</h1>
+            </div>
+            {/* <div className="text-2xl font-bold flex items-center">
               <Gem className="mr-2 h-6 w-6" />
               SwissGain
-            </div>
+            </div> */}
             <p className="text-muted text-sm leading-relaxed">
               Premium Swiss jewelry crafted with precision and elegance. Experience luxury that defines your style.
             </p>
@@ -104,7 +116,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-12 pt-8 text-center text-muted text-sm">
+        <div className="border-t border-gray-500 mt-12 pt-8 text-center text-muted text-sm">
           <p>&copy; 2024 SwissGain. All rights reserved. | Privacy Policy | Terms of Service</p>
         </div>
       </div>

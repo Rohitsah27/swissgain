@@ -184,7 +184,7 @@ export default function ReferEarn() {
         </Card>
 
         {/* Earnings Potential */}
-        <div className="bg-gradient-to-br from-primary to-blue-700 rounded-2xl p-8 text-white text-center">
+        <div className="bg-gradient-to-br from-primary to-[#d97706] rounded-2xl p-8 text-white text-center">
           <h3 className="text-2xl font-bold mb-4">Unlimited Earning Potential!</h3>
           <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
             There's no limit to how much you can earn. The more you refer, the more you make!

@@ -1,4 +1,5 @@
 import { Product } from '@/types';
+import Product1 from '@/images/products/product1.png';
 
 export const products: Product[] = [
   // Necklaces
@@ -105,9 +106,9 @@ export const products: Product[] = [
     price: 1299,
     originalPrice: 1699,
     discount: 24,
-    image: 'https://images.unsplash.com/photo-1635767582909-3a9be496dcd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
+    image: Product1,
     images: [
-      'https://images.unsplash.com/photo-1635767582909-3a9be496dcd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'
+      Product1
     ],
     category: 'earrings',
     description: 'Elegant gold hoop earrings with Swiss precision craftsmanship.',
@@ -176,9 +177,9 @@ export const products: Product[] = [
     price: 1599,
     originalPrice: 1999,
     discount: 20,
-    image: 'https://images.unsplash.com/photo-1591407786661-44d9e8f4ce8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
+    image: 'https://images.unsplash.com/photo-1622434641406-a158123450f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
     images: [
-      'https://images.unsplash.com/photo-1591407786661-44d9e8f4ce8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'
+      'https://images.unsplash.com/photo-1622434641406-a158123450f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'
     ],
     category: 'rings',
     description: 'Classic gold wedding band symbolizing eternal love.',
@@ -336,7 +337,54 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.8,
     reviews: 167
+  },
+  {
+    id: 'swiss-gold-chain-1',
+    name: 'Swiss Gold Chain',
+    price: 2199,
+    originalPrice: 2799,
+    discount: 21,
+    image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
+    images: [
+      'https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'
+    ],
+    category: 'chains',
+    description: 'Premium Swiss-made gold chain for versatile styling.',
+    features: [
+      '18K yellow gold',
+      'Rope chain design',
+      '20-inch length',
+      'Secure clasp',
+      'Swiss precision'
+    ],
+    inStock: true,
+    rating: 4.8,
+    reviews: 167
+  },
+  {
+    id: 'gold-charm-bracelet-1',
+    name: 'Swiss Gold Charm Bracelet',
+    price: 1899,
+    originalPrice: 2399,
+    discount: 21,
+    image: 'https://images.unsplash.com/photo-1601021417436-ddc8bb6ec95d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800',
+    images: [
+      'https://images.unsplash.com/photo-1601021417436-ddc8bb6ec95d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'
+    ],
+    category: 'bracelets',
+    description: 'Charming gold bracelet perfect for personal expression.',
+    features: [
+      '18K yellow gold',
+      'Multiple charm attachments',
+      'Adjustable length',
+      'Secure lobster clasp',
+      'Swiss craftsmanship'
+    ],
+    inStock: true,
+    rating: 4.6,
+    reviews: 123
   }
+
 ];
 
 export const getProductsByCategory = (category: string) => {
@@ -348,5 +396,5 @@ export const getProductById = (id: string) => {
 };
 
 export const getFeaturedProducts = () => {
-  return products.slice(0, 6);
+  return products.slice(0, 8);
 };

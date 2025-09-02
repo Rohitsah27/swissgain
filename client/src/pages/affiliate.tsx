@@ -83,7 +83,7 @@ export default function Affiliate() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-primary to-blue-700 rounded-lg p-6 text-white">
+            <div className="bg-gradient-to-r from-primary to-[#d97706] rounded-lg p-6 text-white">
               <h4 className="text-lg font-semibold mb-2">Break Even Analysis</h4>
               <p className="text-blue-100 text-sm">
                 With a ₹999 investment, you'll break even after just 10 sales. Every sale after that is pure profit!

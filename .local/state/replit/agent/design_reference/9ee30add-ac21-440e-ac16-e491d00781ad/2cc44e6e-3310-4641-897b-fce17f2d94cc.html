@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwissGain - Premium Neckchain Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(43.3 96.4% 56.3%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(43.3 96.4% 56.3%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+            --radius: 0.75rem;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        }
+        
+        .jewelry-glow {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-background text-foreground font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-primary">
+                        <i class="fas fa-gem mr-2"></i>SwissGain
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors">Home</a>
+                    <a href="#product" class="text-foreground hover:text-primary transition-colors">Product</a>
+                    <a href="#affiliate" class="text-foreground hover:text-primary transition-colors">Affiliate Program</a>
+                    <a href="#refer" class="text-foreground hover:text-primary transition-colors">Refer & Earn</a>
+                    <a href="#dashboard" class="text-foreground hover:text-primary transition-colors">Dashboard</a>
+                </nav>
+                
+                <!-- Cart & CTA -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-foreground hover:text-primary transition-colors">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-foreground">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-primary to-blue-800 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                            Premium Swiss
+                            <span class="text-accent">Neckchain</span>
+                        </h1>
+                        <p class="text-xl text-blue-100 max-w-lg">
+                            Crafted with precision and elegance. Experience luxury that defines your style.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToProduct()" class="gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-shopping-bag mr-2"></i>Buy Now - ₹2,999
+                        </button>
+                        <button onclick="scrollToAffiliate()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all">
+                            Join Affiliate Program
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-8 text-sm text-blue-100">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-accent mr-1"></i>
+                            <span>Premium Quality</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt text-accent mr-1"></i>
+                            <span>Swiss Craftsmanship</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-truck text-accent mr-1"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Elegant jewelry neckchain product hero image -->
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" alt="Premium Swiss Neckchain" class="rounded-2xl shadow-2xl jewelry-glow w-full max-w-md mx-auto" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-foreground mb-4">Swiss Premium Neckchain</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Handcrafted with the finest materials and attention to detail that SwissGain is known for.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <!-- Main product showcase image -->
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Swiss Premium Neckchain main view" class="rounded-xl shadow-lg w-full" />
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- Detailed close-up shot of neckchain craftsmanship -->
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" alt="Neckchain detail view" class="rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-shadow" />
+                        <!-- Elegant jewelry box packaging shot -->
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" alt="Premium packaging" class="rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-shadow" />
+                        <!-- Lifestyle shot of neckchain being worn -->
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" alt="Neckchain lifestyle" class="rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-shadow" />
+                    </div>
+                </div>
+                
+                <!-- Product Details -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-3xl font-bold text-foreground mb-2">Swiss Premium Neckchain</h3>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="text-3xl font-bold text-primary">₹2,999</span>
+                            <span class="text-lg text-muted-foreground line-through">₹3,999</span>
+                            <span class="bg-destructive text-destructive-foreground px-2 py-1 rounded text-sm font-semibold">25% OFF</span>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-6">
+                            <div class="flex text-accent">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-muted-foreground">(4.9/5 from 127 reviews)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Features -->
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-semibold text-foreground">Product Features</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>Premium Swiss-made craftsmanship</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>24K Gold plated finish</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>Hypoallergenic materials</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>Adjustable length (18-22 inches)</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>Lifetime warranty included</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-primary"></i>
+                                <span>Premium gift box packaging</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Add to Cart -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <label class="text-sm font-medium text-foreground">Quantity:</label>
+                            <div class="flex items-center border border-border rounded-lg">
+                                <button onclick="decrementQuantity()" class="px-3 py-2 text-muted-foreground hover:text-foreground">-</button>
+                                <input id="quantity" type="number" value="1" min="1" class="w-16 text-center border-0 focus:outline-none">
+                                <button onclick="incrementQuantity()" class="px-3 py-2 text-muted-foreground hover:text-foreground">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="addToCart()" class="flex-1 gradient-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                            <button onclick="buyNow()" class="flex-1 gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                                <i class="fas fa-bolt mr-2"></i>Buy Now
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-border">
+                        <div class="text-center">
+                            <i class="fas fa-shipping-fast text-2xl text-primary mb-2"></i>
+                            <p class="text-sm text-muted-foreground">Free Shipping</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-undo text-2xl text-primary mb-2"></i>
+                            <p class="text-sm text-muted-foreground">30-Day Returns</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt text-2xl text-primary mb-2"></i>
+                            <p class="text-sm text-muted-foreground">Secure Payment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Program Section -->
+    <section id="affiliate" class="py-20 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-foreground mb-4">Join Our Affiliate Program</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Earn ₹100 commission for every neckchain sold. Start your jewelry business journey with SwissGain.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-primary-foreground rounded-full p-3">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground mb-2">High Commission Rate</h3>
+                                <p class="text-muted-foreground">Earn ₹100 for every neckchain sold through your affiliate link. You keep ₹100, SwissGain keeps ₹2,899.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-accent text-accent-foreground rounded-full p-3">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground mb-2">Real-time Tracking</h3>
+                                <p class="text-muted-foreground">Monitor your sales, commissions, and performance through our comprehensive dashboard.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-primary-foreground rounded-full p-3">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground mb-2">Marketing Support</h3>
+                                <p class="text-muted-foreground">Get access to high-quality product images, marketing materials, and sales training.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-foreground mb-2">Affiliate Membership</h3>
+                        <div class="text-4xl font-bold text-primary mb-2">₹999</div>
+                        <p class="text-muted-foreground">One-time membership fee</p>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center justify-between py-2 border-b border-border">
+                            <span class="text-foreground">Commission per sale</span>
+                            <span class="font-semibold text-primary">₹100</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-border">
+                            <span class="text-foreground">Marketing materials</span>
+                            <span class="text-primary"><i class="fas fa-check"></i></span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-border">
+                            <span class="text-foreground">Real-time dashboard</span>
+                            <span class="text-primary"><i class="fas fa-check"></i></span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-border">
+                            <span class="text-foreground">Training & support</span>
+                            <span class="text-primary"><i class="fas fa-check"></i></span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="joinAffiliate()" class="w-full gradient-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        <i class="fas fa-handshake mr-2"></i>Join Affiliate Program
+                    </button>
+                    
+                    <p class="text-xs text-muted-foreground text-center mt-4">
+                        Break even with just 10 sales. Start earning profit immediately after.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refer & Earn Section -->
+    <section id="refer" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-foreground mb-4">Refer & Earn Program</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Refer new affiliates and earn ₹299.9 (10% of product price) for each successful referral who joins our affiliate program.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                <div class="text-center p-8 bg-card rounded-2xl shadow-lg">
+                    <div class="bg-primary text-primary-foreground rounded-full w-16 h-16 flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">1. Share Your Link</h3>
+                    <p class="text-muted-foreground">Share your unique referral link with friends, family, and social networks.</p>
+                </div>
+                
+                <div class="text-center p-8 bg-card rounded-2xl shadow-lg">
+                    <div class="bg-accent text-accent-foreground rounded-full w-16 h-16 flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">2. They Join & Pay</h3>
+                    <p class="text-muted-foreground">Your referral joins the affiliate program by paying the ₹999 membership fee.</p>
+                </div>
+                
+                <div class="text-center p-8 bg-card rounded-2xl shadow-lg">
+                    <div class="bg-primary text-primary-foreground rounded-full w-16 h-16 flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">3. You Earn ₹299.9</h3>
+                    <p class="text-muted-foreground">Receive ₹299.9 commission instantly when your referral's payment is confirmed.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-primary to-blue-700 rounded-2xl p-8 text-white text-center">
+                <h3 class="text-2xl font-bold mb-4">Start Referring Today!</h3>
+                <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+                    Generate your unique referral link and start earning. No limits on referrals - the more you refer, the more you earn!
+                </p>
+                
+                <div class="bg-white rounded-lg p-4 mb-6 max-w-md mx-auto">
+                    <div class="flex items-center justify-between">
+                        <input id="referral-link" type="text" value="https://swissgain.com/ref/USER123" readonly class="flex-1 text-foreground bg-transparent border-none focus:outline-none text-sm">
+                        <button onclick="copyReferralLink()" class="text-primary hover:text-primary/80 ml-2">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="generateReferralLink()" class="gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        <i class="fas fa-link mr-2"></i>Generate My Link
+                    </button>
+                    <button onclick="shareReferralLink()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all">
+                        <i class="fas fa-share mr-2"></i>Share Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-20 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-foreground mb-4">Your Dashboard</h2>
+                <p class="text-xl text-muted-foreground">
+                    Track your membership, sales, commissions, and referral earnings in real-time.
+                </p>
+            </div>
+            
+            <!-- Membership Status -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-semibold text-foreground">Membership Status</h3>
+                    <div id="membership-badge" class="bg-muted text-muted-foreground px-4 py-2 rounded-full text-sm font-semibold">
+                        Not a Member
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-muted rounded-xl">
+                        <div class="text-3xl font-bold text-foreground mb-2" data-bind="membershipStatus">Inactive</div>
+                        <p class="text-muted-foreground">Current Status</p>
+                    </div>
+                    <div class="text-center p-6 bg-muted rounded-xl">
+                        <div class="text-3xl font-bold text-primary mb-2" data-bind="memberSince">-</div>
+                        <p class="text-muted-foreground">Member Since</p>
+                    </div>
+                    <div class="text-center p-6 bg-muted rounded-xl">
+                        <div class="text-3xl font-bold text-accent mb-2" data-bind="totalInvestment">₹0</div>
+                        <p class="text-muted-foreground">Total Investment</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Earnings Overview -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Affiliate Earnings -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-semibold text-foreground mb-6">Affiliate Earnings</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between py-4 border-b border-border">
+                            <div>
+                                <p class="text-foreground font-medium">Total Sales</p>
+                                <p class="text-sm text-muted-foreground">Neckchains sold</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-primary" data-bind="totalSales">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-4 border-b border-border">
+                            <div>
+                                <p class="text-foreground font-medium">Commission Earned</p>
+                                <p class="text-sm text-muted-foreground">₹100 per sale</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-primary" data-bind="affiliateEarnings">₹0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-4">
+                            <div>
+                                <p class="text-foreground font-medium">This Month</p>
+                                <p class="text-sm text-muted-foreground">Current month earnings</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-accent" data-bind="monthlyEarnings">₹0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Referral Earnings -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-semibold text-foreground mb-6">Referral Earnings</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between py-4 border-b border-border">
+                            <div>
+                                <p class="text-foreground font-medium">Total Referrals</p>
+                                <p class="text-sm text-muted-foreground">Successful referrals</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-primary" data-bind="totalReferrals">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-4 border-b border-border">
+                            <div>
+                                <p class="text-foreground font-medium">Referral Earnings</p>
+                                <p class="text-sm text-muted-foreground">₹299.9 per referral</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-primary" data-bind="referralEarnings">₹0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-4">
+                            <div>
+                                <p class="text-foreground font-medium">Pending Referrals</p>
+                                <p class="text-sm text-muted-foreground">Awaiting payment</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-accent" data-bind="pendingReferrals">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total Earnings Summary -->
+            <div class="bg-gradient-to-r from-primary to-blue-700 rounded-2xl p-8 text-white text-center">
+                <h3 class="text-3xl font-bold mb-4">Total Earnings</h3>
+                <div class="text-5xl font-bold mb-2" data-bind="totalEarnings">₹0</div>
+                <p class="text-blue-100 mb-6">Lifetime earnings from affiliate commissions and referrals</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-md mx-auto">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="text-2xl font-bold" data-bind="netProfit">₹0</div>
+                        <p class="text-sm text-blue-100">Net Profit</p>
+                        <p class="text-xs text-blue-200">(After ₹999 investment)</p>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="text-2xl font-bold" data-bind="roi">0%</div>
+                        <p class="text-sm text-blue-100">Return on Investment</p>
+                        <p class="text-xs text-blue-200">Since joining</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-semibold text-foreground">Shopping Cart</h3>
+                        <button onclick="toggleCart()" class="text-muted-foreground hover:text-foreground">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="cart-items" class="p-6 space-y-4">
+                    <div class="text-center py-8">
+                        <i class="fas fa-shopping-cart text-4xl text-muted-foreground mb-4"></i>
+                        <p class="text-muted-foreground">Your cart is empty</p>
+                        <button onclick="scrollToProduct(); toggleCart();" class="mt-4 gradient-primary text-primary-foreground px-6 py-2 rounded-lg font-semibold">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="cart-footer" class="p-6 border-t border-border hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xl font-semibold text-foreground">Total:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-primary">₹0</span>
+                    </div>
+                    <button onclick="proceedToCheckout()" class="w-full gradient-gold text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        <i class="fas fa-credit-card mr-2"></i>Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-semibold text-foreground">Checkout</h3>
+                        <button onclick="closeCheckout()" class="text-muted-foreground hover:text-foreground">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <form id="checkout-form" class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">First Name</label>
+                            <input type="text" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Last Name</label>
+                            <input type="text" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Email Address</label>
+                        <input type="email" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Phone Number</label>
+                        <input type="tel" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Shipping Address</label>
+                        <textarea class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="bg-muted rounded-lg p-4">
+                        <h4 class="font-semibold text-foreground mb-3">Order Summary</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Swiss Premium Neckchain x <span id="checkout-quantity">1</span></span>
+                                <span id="checkout-subtotal">₹2,999</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Shipping</span>
+                                <span class="text-primary">Free</span>
+                            </div>
+                            <div class="border-t border-border pt-2 flex justify-between font-semibold">
+                                <span>Total</span>
+                                <span id="checkout-total">₹2,999</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full gradient-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        <i class="fas fa-lock mr-2"></i>Place Order Securely
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-background py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="text-2xl font-bold">
+                        <i class="fas fa-gem mr-2"></i>SwissGain
+                    </div>
+                    <p class="text-muted">
+                        Premium Swiss jewelry crafted with precision and elegance. Experience luxury that defines your style.
+                    </p>
+                    <div class="flex space-x-4">
+                        <i class="fab fa-facebook text-xl hover:text-accent cursor-pointer"></i>
+                        <i class="fab fa-instagram text-xl hover:text-accent cursor-pointer"></i>
+                        <i class="fab fa-twitter text-xl hover:text-accent cursor-pointer"></i>
+                        <i class="fab fa-linkedin text-xl hover:text-accent cursor-pointer"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-muted">
+                        <li><a href="#home" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="#product" class="hover:text-accent transition-colors">Product</a></li>
+                        <li><a href="#affiliate" class="hover:text-accent transition-colors">Affiliate Program</a></li>
+                        <li><a href="#refer" class="hover:text-accent transition-colors">Refer & Earn</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-muted">
+                        <li><a href="#" class="hover:text-accent transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-muted mb-4">Subscribe for exclusive offers and updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 rounded-l-lg border-none text-foreground">
+                        <button class="gradient-accent text-accent-foreground px-4 py-2 rounded-r-lg">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-muted">
+                <p>&copy; 2024 SwissGain. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: Implement comprehensive state management system using localStorage
+        // TODO: Add API integration capabilities for future backend connectivity
+        // TODO: Implement proper form validation and error handling
+        
+        (function() {
+            // Initialize localStorage data structure
+            function initializeStorage() {
+                if (!localStorage.getItem('swissgain_data')) {
+                    localStorage.setItem('swissgain_data', JSON.stringify({
+                        cart: [],
+                        membership: {
+                            isAffiliate: false,
+                            memberSince: null,
+                            totalInvestment: 0
+                        },
+                        earnings: {
+                            affiliateEarnings: 0,
+                            referralEarnings: 0,
+                            totalSales: 0,
+                            totalReferrals: 0
+                        }
+                    }));
+                }
+            }
+            
+            function getStorageData() {
+                return JSON.parse(localStorage.getItem('swissgain_data'));
+            }
+            
+            function updateStorageData(data) {
+                localStorage.setItem('swissgain_data', JSON.stringify(data));
+            }
+            
+            // Cart functionality
+            window.addToCart = function() {
+                const quantity = parseInt(document.getElementById('quantity').value);
+                const data = getStorageData();
+                
+                const existingItem = data.cart.find(item => item.id === 'neckchain');
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    data.cart.push({
+                        id: 'neckchain',
+                        name: 'Swiss Premium Neckchain',
+                        price: 2999,
+                        quantity: quantity
+                    });
+                }
+                
+                updateStorageData(data);
+                updateCartUI();
+                showNotification('Added to cart successfully!', 'success');
+            };
+            
+            window.buyNow = function() {
+                addToCart();
+                toggleCart();
+                setTimeout(() => proceedToCheckout(), 500);
+            };
+            
+            window.toggleCart = function() {
+                const modal = document.getElementById('cart-modal');
+                modal.classList.toggle('hidden');
+                if (!modal.classList.contains('hidden')) {
+                    updateCartUI();
+                }
+            };
+            
+            window.proceedToCheckout = function() {
+                const data = getStorageData();
+                if (data.cart.length === 0) {
+                    showNotification('Your cart is empty!', 'error');
+                    return;
+                }
+                
+                toggleCart();
+                document.getElementById('checkout-modal').classList.remove('hidden');
+                updateCheckoutUI();
+            };
+            
+            window.closeCheckout = function() {
+                document.getElementById('checkout-modal').classList.add('hidden');
+            };
+            
+            // Affiliate program functionality
+            window.joinAffiliate = function() {
+                const data = getStorageData();
+                if (data.membership.isAffiliate) {
+                    showNotification('You are already an affiliate member!', 'info');
+                    return;
+                }
+                
+                if (confirm('Join affiliate program for ₹999? (This is a simulation - no actual payment required)')) {
+                    data.membership.isAffiliate = true;
+                    data.membership.memberSince = new Date().toLocaleDateString();
+                    data.membership.totalInvestment = 999;
+                    
+                    updateStorageData(data);
+                    updateDashboardUI();
+                    showNotification('Welcome to the SwissGain Affiliate Program!', 'success');
+                    
+                    // Simulate earning potential
+                    setTimeout(() => {
+                        simulateAffiliateSale();
+                    }, 3000);
+                }
+            };
+            
+            // Referral functionality
+            window.generateReferralLink = function() {
+                const userId = 'USER' + Math.random().toString(36).substr(2, 6).toUpperCase();
+                const referralLink = `https://swissgain.com/ref/${userId}`;
+                document.getElementById('referral-link').value = referralLink;
+                showNotification('Referral link generated!', 'success');
+            };
+            
+            window.copyReferralLink = function() {
+                const linkInput = document.getElementById('referral-link');
+                linkInput.select();
+                document.execCommand('copy');
+                showNotification('Referral link copied to clipboard!', 'success');
+            };
+            
+            window.shareReferralLink = function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Join SwissGain Affiliate Program',
+                        text: 'Join SwissGain and start earning with premium jewelry sales!',
+                        url: document.getElementById('referral-link').value
+                    });
+                } else {
+                    copyReferralLink();
+                }
+            };
+            
+            // Quantity controls
+            window.incrementQuantity = function() {
+                const input = document.getElementById('quantity');
+                input.value = parseInt(input.value) + 1;
+            };
+            
+            window.decrementQuantity = function() {
+                const input = document.getElementById('quantity');
+                if (parseInt(input.value) > 1) {
+                    input.value = parseInt(input.value) - 1;
+                }
+            };
+            
+            // Navigation
+            window.scrollToProduct = function() {
+                document.getElementById('product').scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            window.scrollToAffiliate = function() {
+                document.getElementById('affiliate').scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            // UI Update functions
+            function updateCartUI() {
+                const data = getStorageData();
+                const cartItems = document.getElementById('cart-items');
+                const cartFooter = document.getElementById('cart-footer');
+                const cartCount = document.getElementById('cart-count');
+                
+                let totalItems = 0;
+                let totalPrice = 0;
+                
+                if (data.cart.length === 0) {
+                    cartItems.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-shopping-cart text-4xl text-muted-foreground mb-4"></i>
+                            <p class="text-muted-foreground">Your cart is empty</p>
+                            <button onclick="scrollToProduct(); toggleCart();" class="mt-4 gradient-primary text-primary-foreground px-6 py-2 rounded-lg font-semibold">
+                                Continue Shopping
+                            </button>
+                        </div>
+                    `;
+                    cartFooter.classList.add('hidden');
+                } else {
+                    let cartHTML = '';
+                    data.cart.forEach(item => {
+                        totalItems += item.quantity;
+                        totalPrice += item.price * item.quantity;
+                        cartHTML += `
+                            <div class="flex items-center space-x-4 p-4 border border-border rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-foreground">${item.name}</h4>
+                                    <p class="text-sm text-muted-foreground">Quantity: ${item.quantity}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-primary">₹${(item.price * item.quantity).toLocaleString()}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    cartItems.innerHTML = cartHTML;
+                    cartFooter.classList.remove('hidden');
+                    document.getElementById('cart-total').textContent = `₹${totalPrice.toLocaleString()}`;
+                }
+                
+                cartCount.textContent = totalItems;
+            }
+            
+            function updateCheckoutUI() {
+                const data = getStorageData();
+                let totalQuantity = 0;
+                let totalPrice = 0;
+                
+                data.cart.forEach(item => {
+                    totalQuantity += item.quantity;
+                    totalPrice += item.price * item.quantity;
+                });
+                
+                document.getElementById('checkout-quantity').textContent = totalQuantity;
+                document.getElementById('checkout-subtotal').textContent = `₹${totalPrice.toLocaleString()}`;
+                document.getElementById('checkout-total').textContent = `₹${totalPrice.toLocaleString()}`;
+            }
+            
+            function updateDashboardUI() {
+                const data = getStorageData();
+                
+                // Update membership status
+                const membershipBadge = document.getElementById('membership-badge');
+                if (data.membership.isAffiliate) {
+                    membershipBadge.textContent = 'Active Member';
+                    membershipBadge.className = 'bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold';
+                }
+                
+                // Update dashboard data
+                const bindings = {
+                    membershipStatus: data.membership.isAffiliate ? 'Active' : 'Inactive',
+                    memberSince: data.membership.memberSince || '-',
+                    totalInvestment: `₹${data.membership.totalInvestment.toLocaleString()}`,
+                    totalSales: data.earnings.totalSales,
+                    affiliateEarnings: `₹${data.earnings.affiliateEarnings.toLocaleString()}`,
+                    monthlyEarnings: `₹${Math.floor(data.earnings.affiliateEarnings * 0.3).toLocaleString()}`,
+                    totalReferrals: data.earnings.totalReferrals,
+                    referralEarnings: `₹${data.earnings.referralEarnings.toLocaleString()}`,
+                    pendingReferrals: Math.floor(data.earnings.totalReferrals * 0.2),
+                    totalEarnings: `₹${(data.earnings.affiliateEarnings + data.earnings.referralEarnings).toLocaleString()}`,
+                    netProfit: `₹${(data.earnings.affiliateEarnings + data.earnings.referralEarnings - data.membership.totalInvestment).toLocaleString()}`,
+                    roi: `${Math.round(((data.earnings.affiliateEarnings + data.earnings.referralEarnings - data.membership.totalInvestment) / data.membership.totalInvestment) * 100) || 0}%`
+                };
+                
+                Object.keys(bindings).forEach(key => {
+                    const elements = document.querySelectorAll(`[data-bind="${key}"]`);
+                    elements.forEach(element => {
+                        element.textContent = bindings[key];
+                    });
+                });
+            }
+            
+            function simulateAffiliateSale() {
+                const data = getStorageData();
+                if (data.membership.isAffiliate) {
+                    data.earnings.totalSales += 1;
+                    data.earnings.affiliateEarnings += 100;
+                    updateStorageData(data);
+                    updateDashboardUI();
+                    showNotification('Congratulations! You earned ₹100 from an affiliate sale!', 'success');
+                }
+            }
+            
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg text-white font-semibold transform transition-all duration-300 translate-x-full`;
+                
+                switch(type) {
+                    case 'success':
+                        notification.classList.add('bg-emerald-500');
+                        break;
+                    case 'error':
+                        notification.classList.add('bg-red-500');
+                        break;
+                    default:
+                        notification.classList.add('bg-blue-500');
+                }
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-full');
+                }, 100);
+                
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Checkout form submission
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const data = getStorageData();
+                
+                // Simulate order processing
+                setTimeout(() => {
+                    data.cart = [];
+                    updateStorageData(data);
+                    closeCheckout();
+                    updateCartUI();
+                    showNotification('Order placed successfully! (This is a simulation)', 'success');
+                }, 1000);
+            });
+            
+            // Initialize the application
+            initializeStorage();
+            updateCartUI();
+            updateDashboardUI();
+            
+            // Simulate some initial referral activity for demo
+            setTimeout(() => {
+                const data = getStorageData();
+                data.earnings.totalReferrals = 2;
+                data.earnings.referralEarnings = 599.8;
+                updateStorageData(data);
+                updateDashboardUI();
+            }, 5000);
+        })();
+    </script>
+</body>
+</html>
